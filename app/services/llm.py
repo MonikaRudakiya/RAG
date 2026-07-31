@@ -1,12 +1,14 @@
 from langchain_ollama import ChatOllama
+from app.config import settings
 
 llm = ChatOllama(
-    model="gemma4:e4b"
+    model=settings.OLLAMA_CHAT_MODEL
 )
 
-def generate_answer(context, question):
 
-    prompt=f"""you are a helpful AI Assistant.
+def generate_answer(context: str, question: str):
+    prompt = f"""You are a helpful AI assistant.
+Answer the question using only the provided context. If the answer is not present in the context, say that you do not know.
     
     Context:
     {context}
@@ -18,7 +20,6 @@ def generate_answer(context, question):
     """
     response = llm.invoke(prompt)
     return response.content
-
 
 
 

@@ -1,4 +1,0 @@
-Hello FastAPI
-I am learning FastAPI
-This is a  simple text file for upload testing.
-

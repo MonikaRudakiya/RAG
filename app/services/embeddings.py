@@ -1,10 +1,11 @@
 from langchain_ollama import OllamaEmbeddings
+from app.config import settings
 
 embedding_model = OllamaEmbeddings(
-
-    model="nomic-embed-text-v2-moe"
+    model=settings.OLLAMA_EMBEDDING_MODEL
 )
-def generate_embedding(text:str):
+
+
+def generate_embedding(text: str):
     embedding = embedding_model.embed_query(text)
     return embedding
-

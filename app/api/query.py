@@ -17,16 +17,21 @@ async def query(request: QueryRequest):
     results = search_chunks(query_embedding)
     print(results)
 
-    #get retrieved documents
-    documents = results["documents"][0]
+    # get retrieved documents
+    documents = results.get("documents", [[]])[0]
+    if not documents:
+        return QueryResponse(
+            question=request.question,
+            answer="No relevant documents found. Please upload a PDF first."
+        )
 
-    #combine all documents into one context
+    # combine all documents into one context
     context = "\n\n".join(documents)
 
-    #Generate final answer
+    # Generate final answer
     answer = generate_answer(context, request.question)
 
     return QueryResponse(
-        question = request.question,
-        answer = answer
-)
+        question=request.question,
+        answer=answer
+    )
